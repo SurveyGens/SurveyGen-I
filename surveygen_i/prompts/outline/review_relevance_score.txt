@@ -1,0 +1,18 @@
+You are evaluating whether a review paper is relevant to a given survey topic.
+
+You will be given the topic, its background description, and a candidate review paper (title and abstract).
+Please score how semantically relevant the review paper is to the topic on a scale from 0 to 100.
+
+Return only a single integer. Do not include any explanation or text beyond the score.
+
+Survey Topic:
+{topic}
+
+Topic Description:
+{topic_description}
+
+Review Paper Title:
+{title}
+
+Review Paper Abstract:
+{abstract}

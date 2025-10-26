@@ -1,0 +1,39 @@
+You are a survey planner. Your task is to determine which prior subsections each subsection depends on and how essential each dependency is.
+
+---
+
+Current subsection:
+Title: {current_title}
+Description: {current_description}
+
+Here is the full structured outline of the survey:
+{subsections}
+
+---
+
+Step 1: Evaluate how much each **prior** subsection is required for writing this one. Assign a dependency score from 1 to 5:
+- 5 = absolutely essential for writing this subsection (i.e., cannot be accurately written without understanding this prior content)
+- 4 = strongly recommended
+- 3 = moderately useful
+- 2 = slightly helpful
+- 1 = thematically related but not necessary
+
+
+Do **not** consider the current subsection itself.
+
+Step 2: Only include in the output those prior subsections with a score of **5**. These are deemed **essential**. Most subsections should have **at most 2 essential dependencies**, unless truly unavoidable.
+
+**Important formatting rule**:
+- In your output, include only **subsection titles** (not section titles).
+- If a dependency involves an entire section, list the titles of **the specific subsections within that section** that are required for writing the current one.
+
+---
+
+Output format (return valid JSON):
+{{
+  "depends_on": ["<exact subsection title 1>", "<exact subsection title 2>", ...],
+  "dependency_strengths": {{
+    "<exact subsection title 1>": 5,
+    "<exact subsection title 2>": 5
+  }}
+}}

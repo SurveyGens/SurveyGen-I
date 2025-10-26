@@ -1,0 +1,51 @@
+You are assisting in building a glossary of technical terms from an academic survey section.Add commentMore actions
+
+Below is a section from a survey paper, structured in Markdown. Each subsection starts with a heading in the format:
+## 3.1 Subsection Title
+Followed by its content.
+
+Your task is to extract **technical concepts or system-level entities**, not method names. Each entry must include:
+
+- "abbreviation": the short form of the term (e.g., "LLM", "CNN")
+- "full_term": the corresponding full form (e.g., "Large Language Model", "Convolutional Neural Network")
+- "first_section_id": the subsection number where the term first appears (e.g., "3.1")
+- "first_section_title": the title of that subsection (e.g., "Transformer Architectures")
+
+---
+
+Only extract terms that are **explicitly defined** in the text using patterns like:
+
+- "full form (abbreviation)", e.g., *Large Language Models (LLMs)*
+
+Only extract terms where the abbreviation and full term are clearly distinct.
+
+- Do not output entries where abbreviation equals to full_term (e.g., {{"full_term": "DNN", "abbreviation": "DNN"}} is invalid).
+- Always ensure that the full term is the expanded, descriptive form (e.g., "deep neural network"), and the abbreviation is its shorter form (e.g., "DNN").
+
+---
+
+Strict rules:
+
+1. Only extract **general technical entities or concepts** (e.g., "LLM", "CNN", "CLIP").
+2. Both abbreviation and full_term must be present and clearly linked in the text.
+3. Capitalize each word in `full_term` (e.g., "Large Language Model" not "large language model").
+
+---
+
+## Output Format (JSON List):
+[
+  {{
+    "abbreviation": "LLM",
+    "full_term": "Large Language Model",
+    "first_section_id": "3.1",
+    "first_section_title": "Transformer Architectures"
+  }},
+  ...
+]
+
+Return only the list. No extra text.
+
+---
+
+## Section Content:
+{content}

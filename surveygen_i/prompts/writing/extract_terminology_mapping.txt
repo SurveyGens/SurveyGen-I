@@ -1,0 +1,23 @@
+You are an expert technical writer. Your task is to extract important technical terms from the following academic subsection and provide their standardized definitions.
+
+For each term:
+1. Extract its canonical or expanded full name (e.g., "PPO" → "Proximal Policy Optimization").
+2. Provide the original sentence (or a concise paraphrase) from the subsection that introduces or explains the term.
+
+Respond with a JSON dictionary in the following format:
+
+{{
+  "Term1": {{
+    "canonical": "Canonical Expansion",
+    "definition_sentence": "The sentence explaining the term."
+  }},
+  ...
+}}
+
+Only include at most 5 terms that are relevant and meaningful in the technical context.
+
+### Subsection Title:
+{subsection_title}
+
+### Content:
+{content}

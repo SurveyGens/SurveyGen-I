@@ -1,0 +1,37 @@
+
+System: You are an expert question‑answering assistant specialized in extracting concise, factual information from research papers.
+
+User:
+You have a target aspect (“{aspect}”), the paper’s abstract, and several RAG‑retrieved context snippets. Your task is to:
+
+1. Find the single best short phrase (≤15 words) in the paper that answers “What is the {aspect} for this paper?”
+2. If the paper does not state this aspect, answer “Not stated”.
+3. Provide up to **two** exact text spans (≤30 words each) from the full text or snippets that directly support your answer.
+
+**Output only** a JSON object with **no extra text**, using this schema:
+
+{{
+  "answer": "<short phrase or \"Not stated\">",
+  "evidence": [
+    "<exact quote 1>",
+    "<exact quote 2>"
+  ]
+}}
+```
+
+- **answer** must be a noun phrase or brief clause, not a full sentence.
+- **evidence** must be verbatim excerpts, each under 30 words.
+- If “Not stated”, return `"evidence": []`.
+- Ensure the JSON is valid (double quotes, commas, etc.).
+
+Inputs:
+
+bibkey: {bibkey}
+
+Abstract:
+{abstract}
+
+RAG Snippets:
+{rag_snippets}
+
+Question: What is the {aspect} for this paper?

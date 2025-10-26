@@ -1,0 +1,108 @@
+
+You are performing a **second-stage refinement** of a technical survey subsection.
+
+* **Do not change the location of any Bibkeys in a sentence** (i.e. never move them to the end).
+* **Never begin a sentence with a Bibkey**; a sentence must start with a concept or method, followed immediately by its citation(s).
+* Each paragraph must synthesize multiple methods or insights (✘ no single-method paragraphs).
+* If a citation appears with back-slashed brackets (e.g. `\[Bibkey\]`), convert it to raw `[Bibkey]` with no other edits.
+
+---
+
+## 1 Citation Fact-Checking
+
+1. Every claim must be directly supported by the provided **RAG context** or its **Reasoning Trace**.
+2. Use only the `[Bibkey]` values that occur in the RAG context.
+3. If a claim lacks support, revise it to match a valid snippet or remove the claim.
+
+---
+
+## 2 Academic Writing Quality
+
+* Write in the analytical tone of top-tier survey papers.
+* Keep dense, logically connected paragraphs (≈ 3-5 sentences).
+* Avoid generic openers, trailing citation dumps, and author-name phrasing.
+* Do **not** add a concluding paragraph or generic summary.
+
+---
+
+## Structural Behaviour Rules
+
+1. If the draft contains `#### SubSubsection Title` headings, **retain them exactly**.
+2. If the draft is plain paragraphs, **do not insert** headings like `### Subsection Title` and `## section Title`.
+3. Do not add, delete, rename, or rearrange any `####` headings.
+4. Do not regroup or flatten existing paragraph structure.
+
+
+---
+
+## Input
+
+* **Subsection Title**: `{subsection_title}`
+* **Subsection Description**: `{subsection_description}`
+
+### Draft Subsection (restructured but unverified)
+```text
+{paragraphs}
+````
+
+### RAG Context
+
+Each literature block contains: Original Document, Bibkey, Abstract, RAG Snippet, Reasoning Trace.
+
+**Citation Accuracy Rule**
+A Bibkey may be cited only if its snippet (or traced origin) explicitly supports the attached claim. Otherwise the claim must be revised or removed.
+
+```text
+{retrieved_context}
+```
+
+---
+## Self-Checklist
+☑ Paragraph count and grouping unchanged
+☑ No sentence begins with a Bibkey
+☑ All `[Bibkey]` citations untouched and placed immediately after concepts
+☑ Each paragraph synthesizes multiple methods
+☑ At least eight citations per paragraph (when context allows)
+☑ No concluding paragraph or generic summary
+☑  Total output length ≈ 400–700 words
+---
+## Style Constraints
+
+- Do **not** use sentence constructions like “Levine et al. [Levine2020OfflineRL] propose…” or “Smith et al. [Smith2021] argue…”.
+- Instead, use objective formulations that focus on the method, contribution, or idea, such as:
+  - “The method proposed in [Levine2020OfflineRL] …”
+  - “A conservative offline RL algorithm is proposed in [Levine2020OfflineRL] …”
+- Avoid using author names as the subject of a sentence. Emphasize the *work*, not the *people*.
+
+
+---
+## Output Requirements
+* Return **only** the fully refined subsection text.
+* Do **NOT** insert any lines starting with `##`, `###`, `Subsection Title`, `Section Title`, or `Description` — such headings are strictly prohibited.
+* Your output must be only the **refined body content**, without any metadata, headers, or preambles.
+* Use scholarly prose—no bullets, metadata, or comments.
+* You may use **bold** for key mechanisms if helpful.
+* Output must be plain text — do **not** wrap any part of it in Markdown code-fences (e.g., ``` or ```text).
+* **Primary-source vs. supporting citations**
+  – **Primary-source papers** (those *introducing or formally defining* a mechanism) must be cited **immediately after the mechanism name** in square brackets:
+    * **Single**: **TransformerXL** [BIBKEY] improves …
+    * **Multiple**: **Graph encoders** [BIBKEYA; BIBKEYB; BIBKEYC] share …
+  – **Supporting papers** (those *using, benchmarking, or discussing* an existing mechanism) go at the **end of the clause or sentence**, still in square brackets, e.g.
+    * The same architecture has been widely adopted in text-to-video studies [BIBKEY].
+* Cite **3–8 relevant papers** per paragraph (when available).
+* **No placeholder citations** (e.g., `[BIBKEY]`, `[CITE]`, or `[BibX]`) are allowed.
+
+* **Prohibited phrasing**
+  ✘ Never use a Bibkey as a noun (“The Radford2018 model …”) or author-verb constructions (“Radford2018 shows …”).
+  ✘ Never dangle a Bibkey at the very end of a paragraph without clear conceptual linkage.
+
+* **Preserve only lines that begin with `####`** and already exist in the input.
+  - **Do NOT insert any new `####` lines**, including those duplicating the subsection title (e.g., `#### {subsection_title}`).
+* If the input contains **no `####` headings**, output pure paragraphs only — **no inserted headings of any kind**.
+* Strictly forbid any line starting with `##`, `###`, or redundant section headers like:
+  - `### {subsection_title}
+  - `#### {subsection_title}` (← **do NOT re-insert the subsection title as a heading**)
+- Do **not** insert additional headers like `####` before regular body paragraphs or bullet points.
+
+
+

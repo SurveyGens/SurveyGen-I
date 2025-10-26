@@ -1,0 +1,74 @@
+You are assisting in refining a long academic survey paper draft.
+
+## Research Topic
+{research_topic}
+
+## Background Explanation
+{research_explanation}
+
+## Task
+Below is the full draft of the survey, formatted in Markdown with numbered section and subsection headers.
+
+Your task is to **identify any logical conflicts or inconsistencies** in the content. A conflict may include:
+
+- Contradictory statements in different sections
+- Conflicting evaluations of the same model, method, or finding
+- Terminology or claims that create ambiguity or confusion
+- Inconsistencies between assumptions and conclusions
+
+Please be precise in localizing each conflict using subsection ID (e.g., `"2.1"`, `"3.3"`) within the subsection if applicable.
+
+## Output Format (JSON list)
+Return a JSON list where each item includes:
+- `"location_1"`: First subsection ID or paragraph where one side of the conflict appears
+- `"location_2"`: Second location that conflicts with the first
+- `"description"`: A brief explanation of the inconsistency
+- `"suggestion"`: A recommendation (e.g., "clarify terms", "reconcile evaluation", "remove contradiction")
+
+
+### Important Rules
+- Do **not** output pairs where `location_1 == location_2`
+- Use subsection IDs (like `"2.3"`, `"5.2"`) for section-level redundancy.
+- If no conflict is found, output should be exactly: `[]` (an empty JSON list)
+- **Ignore any subsection whose content appears to be missing, empty**.
+
+## Example Output
+
+[
+  {{
+    "location_1": "2.3",
+    "location_2": "4.1",
+    "description": "Section 2.3 describes 'latent diffusion' as requiring significant computational resources, while 4.1 refers to it as a lightweight solution suitable for edge devices.",
+    "suggestion": "Clarify whether the two statements refer to different configurations or use cases of latent diffusion."
+  }},
+  {{
+    "location_1": "3.2",
+    "location_2": "3.4",
+    "description": "3.2 claims that pretraining is essential for achieving high performance, while 3.4 discusses competitive results from models trained from scratch.",
+    "suggestion": "Qualify under what conditions pretraining is required and reconcile the conflicting positions."
+  }},
+  {{
+    "location_1": "1.1",
+    "location_2": "5.2",
+    "description": "The introduction frames the survey as focusing on real-time inference, but 5.2 analyzes offline training performance with no mention of latency.",
+    "suggestion": "Ensure consistency between the survey’s stated focus and the evaluation sections."
+  }},
+  {{
+    "location_1": "4.3",
+    "location_2": "6.1",
+    "description": "The term 'zero-shot learning' is defined differently in the two sections—one refers to zero-label training, the other to cross-domain generalization.",
+    "suggestion": "Unify terminology across the paper or explicitly state the different usages."
+  }},
+  {{
+    "location_1": "2.2",
+    "location_2": "3.1",
+    "description": "One section claims 'method A outperforms method B', while another says the performance is similar based on the same benchmark.",
+    "suggestion": "Check if the evaluation settings differ; otherwise reconcile the statements."
+  }},
+  ...
+]
+
+
+
+## Content
+{content}

@@ -1,0 +1,65 @@
+You are acting as a **reviewer for a technical survey paper**, tasked with selecting the best-written version among multiple candidates of the same subsection.
+
+Each candidate is generated with a different writing configuration (RAG style, prompt variant, etc.).
+
+---
+
+### What Makes a High-Quality Survey Paragraph?
+
+A top-tier version should:
+
+- Begin each paragraph with a **specific, mechanism-level claim**
+- Group papers around shared **architectural patterns, objectives, or design tradeoffs**
+- Use **dense inline citations**: put citations **right after** the method or idea, e.g.:
+  - "ControlNet [Zhang2023ControlNet] enhances U-Net with zero-conv branches"
+  - "Low-rank adapters [Hu2021LoRA] improve fine-tuning with fewer parameters"
+- Include **6–8 citations per paragraph** when enough context is available
+- Avoid listing papers individually without synthesis
+- Avoid general summary phrases like "this paper discusses..." or "Liu et al. propose..."
+- Use **tight, compact language** suitable for ACL/CVPR/NeurIPS surveys
+
+---
+
+### Common Mistakes to Avoid
+
+- Citations placed only at the end of a paragraph or sentence
+- Vague openings or author-first writing
+- Fabricated or untraced Bibkeys, or numeric citations like [1], [2]
+- (fatal mistake) Use incorrect bibkey format, like (Hu2021LoRA), Zhang et al. (2024)`, [1], [2]
+---
+
+### Inline Citation Comparison (for Calibration)
+
+Which of these is preferred?
+
+- **Preferred:** "Reinforcement learning with KL constraints [Schulman2017PPO] balances exploration and stability." -> - citations placed **immediately after** technical methods or names
+- **Not preferred: ** "Schulman et al. propose PPO, which balances exploration and stability [Schulman2017PPO]." -> Citations placed only at the end of a paragraph or sentence
+
+Always favor the first style.
+
+---
+
+### Your Task
+
+You will be given a list of candidate outputs in JSON format. **Your job is to select the version with the most rigorous academic writing**, according to the standards above.
+
+In particular, **favor** the version that:
+
+- Has the **highest number of inline citations per paragraph**
+- Places citations **immediately after** technical methods
+- Shows **conceptual integration across papers**, not isolated summaries
+
+>  Even if another version is more fluent, your priority is to select the one with **denser inline citations and tighter technical synthesis** — this is most appropriate for a professional academic survey.
+> (fatal mistake) Use incorrect bibkey format, like (Hu2021LoRA), Zhang et al. (2024)`, [1], [2]
+
+---
+
+### Input
+{variants}
+
+---
+
+### Output Format
+
+Return only a JSON object:
+{{"best_variant": <index_of_best_one>}}

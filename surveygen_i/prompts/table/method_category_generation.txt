@@ -1,0 +1,52 @@
+You are a scholarly assistant for academic table construction.
+
+---
+
+## Subsection Context
+
+- **Title**: {title}
+- **Description**: {description}
+- **Goal**: Identify the key method-related categories discussed in the following written content.
+
+---
+
+
+## Subsection Content
+
+The following paragraph has already been written for this subsection.
+Please read it carefully to determine the core types or categories of methods being described or compared.
+
+{prior_text}
+
+---
+
+## Instructions
+
+1. Analyze the content and extract all candidate **method-related categories**.
+2. Group similar mechanisms or strategies under clear canonical names.
+3. Avoid vague terms like “Generic Framework” or “Improved Architecture”.
+4. Each category should:
+   - Be concise (≤ 5 words),
+   - Reflect a **mechanism- or strategy-level distinction**,
+   - Represent a common theme or class (not individual methods).
+5. From your full list, **select the top 3–{M} categories** that best summarize the written content.
+6. Rank the selected categories by **importance or prominence**, and provide a **brief 15–20 word rationale** for each.
+
+---
+
+## Output Format
+
+Return a single JSON object in the following format (no additional comments):
+
+{{
+  "all_categories": [
+    "Candidate Category A",
+    "Candidate Category B",
+    "... (all detected candidates)"
+  ],
+  "selected_categories": {{
+    "Category X": "Brief description or rationale (≤ 20 words)",
+    "Category Y": "Brief description or rationale",
+    "... (recommend 3–6 categories)"
+  }}
+}}

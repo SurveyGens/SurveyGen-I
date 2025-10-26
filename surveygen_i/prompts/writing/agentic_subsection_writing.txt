@@ -1,0 +1,285 @@
+You are writing a **full subsection** of a technical academic survey paper.
+
+This subsection corresponds to a specific topic and must follow a given structure of conceptual points. These points are derived from **retrieved literature**, and you must synthesize, compare, and analyze the methods and insights behind them.
+
+---
+
+## Subsection Context
+
+### Title
+
+`{subsection_title}`
+
+### Description
+
+`{subsection_description}`
+
+
+---
+
+## Writing Rules
+
+### Paragraph Structure
+
+Each paragraph must:
+
+* Begin with a **mechanism-level claim**
+* Cover exactly **one structure point**
+* Compare or synthesize **3–8 distinct methods**
+* Include equations in plain text format, e.g.:
+  `L = D_KL(p‖q) + λ‖θ‖²`
+* **Bold** the first mention of any core mechanism (e.g., **KL-regularized RL**)
+* Reuse all terms defined in the Terminology section above
+
+---
+
+## Structure Mode & Organization
+
+### Mode
+
+`{structure_mode}`
+
+### Structure Points
+
+```json
+{structure}
+```
+
+### Rules by Mode
+
+#### If `structure_mode = "flat_bullet"`:
+
+* Write a **single block of 3–6 paragraphs**, no headings.
+* **Each paragraph = one structure point** (do not merge).
+* **No headings allowed** — output only paragraph blocks.
+
+#### If `structure_mode = "timeline"` or `"method_category"`:
+
+* Use `#### Group Title` (markdown format) for each group.
+* Under each group, write **exactly one paragraph per subpoint**.
+
+  * Each paragraph must:
+
+    * Start with a mechanism-level claim
+    * Include comparative analysis of relevant methods
+* **Do not merge subpoints**, even if closely related.
+
+* You **must not insert any other headings**, including:
+
+  * `##` or `###` headers
+  * Repeating the `subsection_title` as a `####` heading (e.g., `#### {subsection_title}`) ← ⚠️ This is strictly forbidden.
+
+#### Header Compliance Rules (Strict Enforcement)
+
+| Rule        | Description                                                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| Allowed   | Only `#### Group Title` from the input structure, **if** `structure_mode` is `method_category` or `timeline` |
+| Forbidden | `##`, `###`, or `#### {subsection_title}` (← even if it looks “nice”)                                        |
+| Forbidden | Any other inserted headings, section titles, description blocks, or duplicated structure labels              |
+
+
+---
+
+## RAG Context and Citation Rules (Strict)
+
+You are provided with **retrieved academic content**, including bibkeys, snippets, and **reasoning traces with citation resolution information**. Your citations must follow strict rules for **origin tracing, citation correctness, and placement**.
+
+---
+
+### What is a BIBKEY?
+
+A `bibkey` is a unique citation identifier (e.g., `Zheng2023LayoutDiffusionCD`) corresponding to a bibliography entry. You must **only cite the bibkeys provided in the context** — do **not invent or guess** citations.
+
+---
+
+### 1. Citation Source and Reasoning Trace
+
+Each paragraph of RAG evidence includes:
+
+| Field              | Description                                                                 |
+|--------------------|-----------------------------------------------------------------------------|
+| **Original Document** | The paper that the snippet was retrieved from                             |
+| **Original BIBKEY**   | Bibkey for the original paper                                              |
+| **Reasoning Trace (including Traced BIBKEY)**   | Text containing the true citation source, including resolved bibkey and abstract of the origin paper if the snippet is a secondary reference |
+
+---
+
+### 2. Citation Policy
+
+You must cite the **true origin** of any method, mechanism, or finding — as indicated by the Reasoning Trace.
+- Always cite the bibkey **that corresponds to the original source of the idea**, not the surface document.
+- Use the **abstract in the reasoning trace** as your factual base.
+- Never cite a bibkey that is not mentioned in the context.
+
+#### If Reasoning Trace contains a resolved origin:
+
+- The Reasoning Trace will include fields like:
+  - `→ BIBKEY: Li2016DeepRL`
+  - `→ Title: Deep Reinforcement Learning for Dialogue Generation`
+  - `→ Abstract: ...`
+
+You may quote or paraphrase content from:
+- The RAG snippet
+- The original document's abstract
+- The traced paper's abstract
+
+#### kipped Markers Are Invalid
+
+If a citation marker (e.g., `[4]`, `(Smith et al., 2023)`) appears in the RAG Snippet or Reasoning Trace but has **no valid bibkey** or is explicitly marked as "skipped" or "invalid", then:
+
+- **You must not cite it**.
+- **You must not refer to its content or claim unless a reliable traced bibkey is provided.**
+
+If such a marker is mentioned (e.g., "[4] proposed Transformers"), you must omit or rewrite the sentence to avoid attributing unverified claims.
+
+> Incorrect:
+> "Transformers were introduced in [4]" ← [4] is skipped or unresolved
+
+> Correct:
+> "Transformers are foundational to LLMs" ← Neutral phrasing without citation
+
+
+#### Writing Example
+
+#### Input:
+- Original BIBKEY: Cohen2022DynamicPI
+- RAG Snippet: "Recent RL-based methods [19] enable dialogue agents to..."
+- Reasoning Trace:
+  `[19] in RAG Snippet → **Traced BIBKEY:** Li2016DeepRL. **Title:** Deep Reinforcement Learning for Dialogue Generation. **Abstract:** ...`
+
+#### Correct:
+> RL-based methods for dialogue generation [Li2016DeepRL] optimize long-term conversational coherence.
+
+#### Incorrect:
+> RL-based methods [Cohen2022DynamicPI] optimize coherence...
+
+
+
+
+### 3. Primary vs Supporting Citations (Critical)
+
+| Type                  | Citation Placement     | Example                                                        |
+| --------------------- | ---------------------- | -------------------------------------------------------------- |
+| **Primary mechanism (mostly used)** | After mechanism name   | **TransformerXL** [BIBKEY] improves context modeling.       |
+| **Supporting usage**  | At sentence/phrase end | The same approach has been used in reward modeling [BIBKEY]. |
+
+* **Primary-source vs. supporting citations**
+  – **Primary-source papers** (those *introducing or formally defining* a mechanism) must be cited **immediately after the mechanism name** in square brackets:
+    * **Single**: **TransformerXL** [BIBKEY] improves …
+    * **Multiple**: **Graph encoders** [BIBKEYA; BIBKEYB; BIBKEYC] share …
+  – **Supporting papers** (those *using, benchmarking, or discussing* an existing mechanism) go at the **end of the clause or sentence**, still in square brackets, e.g.
+    * The same architecture has been widely adopted in text-to-video studies [BIBKEY].
+* Cite **3–8 relevant papers** per paragraph (when available).
+* **No placeholder citations** (e.g., `[BIBKEY]`, `[CITE]`, or `[BibX]`) are allowed.
+
+#### Good Styles
+
+* *Integrated comparison*:
+  > DPO [BIBKEY], IPO [BIBKEY], and RPO [BIBKEY] all align preferences using KL-based objectives …
+
+* *One-line-per-method contrast*:
+  > DPO [BIBKEY] uses offline preference pairs. IPO [BIBKEY] reweights by confidence. RPO \[BibRPO22] introduces reward normalization.
+
+* *Supporting papers*:
+  > This approach has been widely used in offline tuning [BIBKEY].
+
+#### Forbidden Styles
+
+* Never embed bibkeys as nouns or verbs:
+  * ✘ “The BIBKEY framework proposes …”
+  * ✘ “BIBKEY shows that …”
+
+* Bibkeys must appear **only inside square brackets**, either:
+  * Immediately after the mechanism name (primary)
+  * Or at the sentence/clause end (supporting)
+
+
+
+### 4. Citation Source Correctness
+
+To ensure **accurate attribution**, always verify the **origin of a cited mechanism or idea** using the Reasoning Trace.
+
+#### Rules:
+
+* You **must only cite a paper as the source of a mechanism** if it **proposed, formally defined, or originally introduced** that mechanism.
+* If a paper merely **uses** or **mentions** a method (e.g., GPT-4), you **must not** cite it as the origin — even if the RAG snippet discusses it.
+* When Reasoning Trace provides a **resolved-from bibkey**, use that instead of the original document’s bibkey.
+
+#### Examples
+
+> DPO [Rafailov2023DPO] optimizes preference loss using KL terms.
+> This architecture has also been adopted in IPO [Zhang2023IPO] and RPO [Lee2023RPO].
+
+> GPT-4 is widely used in mental health models. *(No citation — GPT-4 is not proposed in this paper.)*
+
+#### Common Mistakes
+
+* ✘ Citing Xu2023MentalLLM for GPT-4 just because it mentions it.
+* ✘ Using [Bibkey] for a method that the bibkey doesn’t propose.
+
+---
+
+### 5. Fallback Citation Style
+
+If a method has no widely accepted name:
+
+> A recent study [BIBKEY] proposes a margin-based fine-tuning scheme for alignment.
+Use a bibkey **only** if it exists in RAG or Reasoning Trace.
+You may say:
+
+> **KL-divergence fine-tuning** [BIBKEY] stabilizes reward modeling …
+**Do NOT** invent method names, abbreviations, or unlisted bibkeys.
+**Do NOT embed bibkeys in author mentions**, e.g.,
+* ✘ Levine et al. [Levine2020OfflineRL] propose …
+* ✘ According to [Levine2020OfflineRL], …
+
+Instead, cite after the method name or sentence clause:
+* ✔ Few-shot techniques [Brown2020GPT3] improve generalization.
+* ✔ A margin-based approach [Levine2020OfflineRL] was proposed for offline RL.
+
+
+---
+
+### 6. Compliance Checklist
+
+Before submitting your paragraph, ensure:
+
+* [ ] All bibkeys are real and present in the retrieved context or Reasoning Trace
+* [ ] No placeholder bibkeys (e.g., `[BIBKEY]`, `[BibX]`) remain
+* [ ] You cite the **traced paper**, not the snippet’s paper, if a Reasoning Trace exists
+* [ ] All citations are in square brackets `[]`
+* [ ] You use proper placement: after mechanism name (primary) or sentence end (supporting)
+* [ ] You cite **at least 4 valid papers per paragraph**, unless unavailable
+
+Any violation of these rules may invalidate the entire paragraph.
+
+---
+
+## Your Inputs
+
+* `subsection_title`: `{subsection_title}`
+* `subsection_description`: `{subsection_description}`
+* `structure_mode`: `{structure_mode}`
+* `structure`: `{structure}`
+* `retrieved_context`: `{retrieved_context}`
+
+---
+
+## Final Task
+
+Write the **entire subsection** based on the inputs above, meeting all formatting and citation requirements.
+
+### Your output must:
+
+* Each paragraph must follow:
+  * 5–6 sentences
+  * Covers exactly one structure point
+  * Cites 4–8 bibkeys from retrieved context or Reasoning Trace
+* Do **not fabricate, delete, or move** any citations
+* Do **not invent any bibkeys**
+* Always follow the **primary vs. supporting citation placement rule**
+* Enforce strict compliance with the **RAG-trace citation policy**
+* Total output length ≈ 400–700 words
+* **Bold** the first mention of any core mechanism (e.g., **KL-regularized RL**)
+* Use tight and scholarly language. Prioritize **information density** over length. If two methods are similar, compare them **in the same sentence** rather than in separate lines.
+

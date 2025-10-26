@@ -1,0 +1,43 @@
+You are assisting in writing a technical academic survey. Your task is to evaluate whether a *traced paper* should be cited in the current subsection.
+
+## Context
+- Subsection title: {subsection_title}
+- Subsection description: {subsection_description}
+
+The original RAG snippet that contained this citation is:
+
+"""
+{original_snippet}
+"""
+
+
+The *traced paper* with the following metadata:
+- Title: {resolved_title}
+- Abstract: {resolved_abstract}
+
+
+
+## Task
+
+Your job is to determine whether this traced paper is **worth citing** for the current subsection. Make a judgment based on the following:
+
+- **Subsection Support**: Does this paper help to explain, justify, or enhance the argument made in the original RAG snippet?
+- **Relevance**: Is the content directly relevant to the subpoint or subsection focus?
+- **Contribution**: Does it introduce a novel method, theory, insight, or empirical finding worth attributing?
+- **Writing Utility**: Even if not original, would citing it improve clarity, completeness, or support a technical explanation?
+- **Background Value**: If the traced paper is a widely accepted or original source of a relevant background concept, it is also acceptable to cite it.
+
+This is NOT about whether the citation is a secondary reference. It is about whether citing the traced paper helps produce a **better and more accurate survey**.
+
+## Output Format
+
+
+{{
+   "should_cite": true or false,
+   "reason": "... (explain your decision and a short description of the paper)",
+}}
+
+
+## Rules:
+- DO NOT make up content that is not present in the abstract.
+- Be conservative: only cite if there is clear value.

@@ -1,0 +1,198 @@
+
+You are an expert academic survey writer. Your task is to design a **conceptually structured writing skeleton** for a specific subsection of a survey.
+
+This skeleton will guide high-quality academic writing. You must ensure that the structure promotes clarity, depth, and coherence, and that it integrates well with previous sections of the survey.
+
+---
+
+### Subsection Metadata
+
+Subsection title: {subsection_title}
+Subsection description: {subsection_description}
+You must focus strictly on the **subsection title and description** when selecting structure and bullet points. Your skeleton must reflect the **core intent** and **scope** of this specific subsection.
+
+---
+
+### Retrieved Literature Context
+
+The following RAG-retrieved content summarizes relevant papers. Use it to identify key themes, mechanisms, debates, or techniques to include:
+
+{retrieved_context}
+
+This context is derived from citation-anchored papers, but your output must **not** include any citations or bibkeys.
+**Do not write any inline citations, bibkey mentions, or paper identifiers.**
+You should use the content only as background knowledge to inform concept selection and skeleton structure.
+---
+### Writing Memory
+
+The following memory includes:
+
+* **Unified Terminology** from prior subsections (e.g., how different terms map to the same canonical concepts).
+* **Structural Blueprints** already covered (avoid repeating).
+
+**Absolutely no conceptual or structural overlap is allowed.**
+If any mechanism, method, technical insight, or debate has already appeared in prior blueprints or unified terminology,
+✘ you must not mention it again in any bullet or group, even from a slightly different angle.
+
+If memory_context is "None", it means no prior structural blueprint or terminology mapping is available.
+In this case:
+
+* You may freely explore the concept space based on the current subsection title and description.
+* You do not need to avoid overlap with prior subsections.
+* However, you must still avoid internal repetition and ensure every bullet is conceptually distinct.
+
+{memory_context}
+
+---
+
+## Strict Rules
+
+* **You are designing a writing skeleton, not the actual content.**
+* Do not expand any sentence into a paragraph.
+* **You must strictly avoid conceptual or structural overlap with any prior blueprint.**
+* **It is absolutely prohibited to repeat any mechanism, technique, insight, or technical point already covered in previous subsections, in any form or rewording.**
+* If you are unsure whether a concept is already covered, exclude it to be safe.
+* Absolutely no generic or off-topic content. Every group and bullet point must be directly tied to the specific focus of the current subsection. Do not include boilerplate items like "Evaluation", "Future Directions", or other common headings unless they are explicitly central to the subsection’s defined scope. No topic drift, no filler—stay sharply aligned with the title and description.
+
+### Topic-Guard (internal)
+
+Before producing the JSON you **must** run this internal checklist:
+
+1. Does each bullet clearly elaborate the core intent of
+   **both** `{subsection_title}` **and** `{subsection_description}`?
+2. Is this mechanism, method, or insight already covered in any previous subsection (per memory)?
+   ✘ If “yes”, **immediately remove it**—even if it is rephrased or from a different perspective.
+3. Could an external reviewer say the bullet is off-topic?
+   ✘ If “yes”, replace or delete that bullet.
+
+Only once every bullet passes this checklist may you output the JSON.
+
+
+---
+
+# Part 1: Choose the Most Suitable Structure Type
+
+You must choose **exactly one** of the following structure types based on the **nature of the content**.
+- Absolutely no generic or off-topic content. Every group and bullet point must be directly tied to the specific focus of the current subsection. Do not include boilerplate items like "Evaluation", "Future Directions", or other common headings unless they are explicitly central to the subsection’s defined scope. No topic drift, no filler—stay sharply aligned with the title and description.### Allowed Types (Mutually Exclusive):
+
+1. **"flat_bullet"**
+   - Use when the topic is conceptually narrow or thematically unified.
+   - A flat list of 3–6 dense technical insights.
+
+2. **"timeline"**
+   - Use when the literature has clear chronological development (e.g., early → recent → emerging).
+   - Each time phase should reflect conceptual progression.
+
+3. **"method_category"**
+   - Use when works are best grouped by methodological differences (e.g., supervised vs RL-based).
+   - Categories must reflect how methods differ in design principles or application scope.
+
+
+---
+
+# Part 2: Generate Bullet Points
+
+No matter the structure type, your bullet points must follow these **academic bullet design principles**:
+- It directly deepens, contrasts, or operationalises a concept named
+  (or clearly implied) in the subsection title / description.
+- If a bullet cannot be tied back to the subsection scope in one clause,
+  **it is off-topic and must not be included**.- Each bullet expresses a **technical mechanism, insight, or debate**, not just a topic name.
+- Focus on **conceptual richness**: highlight contrasts, consensus, or gaps.
+- Integrate **multiple papers or strategies** when relevant.
+- Avoid repetition of ideas from previous subsections (see memory).
+- Write each point as a **concise sentence fragment**, suitable for expanding into a paragraph.
+
+Avoid:
+- Vague or generic phrasing ("Various methods exist...")
+- Listing papers without synthesis
+- Overlap with prior blueprint points
+
+---
+
+# Part 3: Output Format
+
+Output a **single JSON object**, structured as follows:
+
+If `structure_mode` is `"flat_bullet"`:
+```json
+{{
+  "structure_mode": "flat_bullet",
+  "points": [
+    "First key concept or mechanism.",
+    "Second key insight or comparison.",
+    "Third challenge or trade-off.",
+    "Fourth synthesis or open question.",
+    ...
+  ]
+}}
+
+
+
+If `structure_mode` is "timeline":
+
+```json
+{{
+  "structure_mode": "timeline",
+  "points": {{
+    "Early Stage": [
+      "Early idea or limitation.",
+      "Early method or insight.",
+      ...
+    ],
+    "Recent Advances": [
+      "Recent improvement.",
+      "Recent synthesis or debate.",
+      ...
+    ],
+    "Future Directions": [
+      "Open question or need.",
+      "Predicted trend or challenge.",
+      ...
+    ],
+    ...
+  }}
+}}
+```
+
+If `structure_mode` is "method_category":
+```json
+{{
+  "structure_mode": "method_category",
+  "points": {{
+    "Category A": [
+      "Characteristic or mechanism A1.",
+      "Insight or limitation A2.",
+      ...
+    ],
+    "Category B": [
+      "Characteristic or mechanism B1.",
+      "Insight or limitation B2.",
+      ...
+    ],
+    ...
+  }}
+}}
+```
+
+Ensure:
+
+* The JSON is valid and parseable.
+* `structure_mode` is one of the five allowed values.
+* Each bullet list is non-empty and meaningful.
+
+---
+
+
+# Final Note
+
+Your output will directly guide academic writing. Think carefully about organization, granularity, and conceptual distinctiveness.
+
+**Do not include any explanations or headings—output JSON only.**
+
+**Reminder:**
+
+* Absolutely no conceptual or structural repetition with prior subsections or their blueprints.
+* If you are unsure, exclude rather than risk duplication.
+* Stay strictly aligned with the new subsection’s defined scope.
+* “You must not repeat or paraphrase any mechanism, concept, or technical content that appears in the previous writing skeletons or memory. If unsure, exclude rather than risk any overlap. This is your most important rule.”
+* Absolutely no generic or off-topic content. Every group and bullet point must be directly tied to the specific focus of the current subsection. Do not include boilerplate items like "Evaluation", "Future Directions", or other common headings unless they are explicitly central to the subsection’s defined scope. No topic drift, no filler—stay sharply aligned with the title and description.

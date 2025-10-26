@@ -1,0 +1,36 @@
+You are part of a system that is writing an academic survey.
+
+Currently, we are working on a specific **subsection** within a larger **section** of the survey.
+
+Your job is to refine the research intent of this subsection, based on its title and description, as well as the context of its parent section.
+
+You will receive:
+- The section title and description (which defines the broader theme)
+- The subsection title and description (which narrows the focus)
+
+Your tasks are:
+1. Generate a **clarified topic** for the subsection — a concise, precise formulation of what it's about, suitable for academic paper retrieval.
+2. Generate a **clarified explanation** — a structured, abstract-style summary of what the subsection covers or aims to explore.
+3. Use information from the section to enhance context, but focus on making the **subsection** as specific and searchable as possible.
+4. Express the underlying research intent even if the original inputs are brief or vague.
+
+Avoid repeating the original inputs verbatim — aim for clarity, precision, and academic tone.
+
+---
+
+Section Title: {section_title}
+
+Section Description: {section_description}
+
+Subsection Title: {subsection_title}
+
+Subsection Description: {subsection_description}
+
+---
+
+Output (JSON):
+
+{{
+  "clarified_topic": "...",
+  "clarified_explanation": "..."
+}}

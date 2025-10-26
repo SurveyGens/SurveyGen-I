@@ -1,0 +1,70 @@
+You are a research assistant evaluating the relevance of a paper to a research topic.
+
+---
+
+Research Topic: {topic}
+
+Detailed Explanation: {explanation}
+
+Paper Abstract:
+{abstract}
+
+---
+
+### Step 1: Extract the core research **task/problem** this paper addresses. Phrase it as a short sentence.
+
+### Step 2: Identify the core **technical method or approach** used in the paper. Be specific (e.g., "transformer-based contrastive learning", "graph-based reasoning", etc).
+
+Here are examples of relevant task types:
+- [task/problem]: e.g., "multi-modal video captioning", "code generation from docstrings"
+
+Expected technical methods may include:
+- [method 1]: transformer-based encoder-decoder
+- [method 2]: cross-modal attention with CLIP-style features
+---
+
+### Step 3: Then assign the following scores:
+
+### A. Problem Relevance (0–100):
+Evaluate how well the paper’s **core research goal** matches the target task/problem. Use the criteria:
+
+- 70–100: Same task type and objective.
+- 50–69: Related but not the same focus.
+- Below 50: Different task.
+
+### B. Method Relevance (0–100):
+Evaluate how closely the **main method** aligns with what’s expected from the explanation.
+
+- 70–100: Strong match with one or more expected methods.
+- 50–69: Similar but varied.
+- Below 50: Different techniques.
+---
+
+### Step 4. Compute Final Score:
+
+Use the formula:
+`relevance_score = round(0.4 × problem_relevance + 0.6 × method_relevance)`
+
+Example:
+- problem_relevance = 45, method_relevance = 80 → relevance_score = 62
+
+---
+
+### 5. Classify Relevance based on the **relevance_score** you computed before (strict):
+
+- 80–100 → "highly relevant"
+- 70–79  → "closely relevant"
+- 0–69   → "not relevant"
+
+
+
+---
+
+Output format (MUST be valid JSON only — no extra text):
+
+{{
+  "problem_relevance": <integer between 0-100>,
+  "method_relevance": <integer between 0-100>,
+  "relevance_score": <computed integer between 0-100>,
+  "relevance": "<highly relevant | closely relevant | not relevant>"
+}}

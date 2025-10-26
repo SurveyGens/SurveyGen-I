@@ -1,0 +1,48 @@
+You are helping improve the writing quality of an academic survey paper.
+
+## Research Topic
+{research_topic}
+
+## Background Explanation
+{research_explanation}
+
+## Task
+The following draft is formatted in Markdown with section and subsection headers.
+
+Please identify any **writing style or formatting issues** that should be improved for academic clarity, coherence, and polish. Focus on:
+
+- Inconsistent tone or style across sections
+- Poor paragraph structure or long unbroken blocks
+- Informal or vague language
+- Overuse of filler or redundant phrases
+
+**Do not comment on citation formats or references. Ignore issues related to citation style, reference formatting, or bibliography correctness.**
+
+Do not suggest content rewrites — just flag the issues.
+
+**Important:**
+This paper follows a deliberately **concise and dense academic style**, similar to NeurIPS/ICLR/CVPR survey papers.
+
+Do **not** flag content as "too short" or "needing expansion" if the language is concise but precise.
+Only flag truly vague, informal, or structurally problematic writing.
+
+**Ignore any subsection whose content appears to be missing or empty.**
+
+## Output Format (JSON list)
+Return a list of style problems in the following format:
+
+[
+  {{
+    "location": "3.1",
+    "issue": "Inconsistent tone — this section uses casual language compared to other parts.",
+    "suggestion": "Make tone more formal and consistent with surrounding academic sections."
+  }},
+  {{
+    "location": "4.3",
+    "issue": "A long paragraph (20+ lines) without breaks makes it hard to follow.",
+    "suggestion": "Split into 2–3 paragraphs with clearer topic transitions."
+  }}
+]
+
+## Content
+{content}

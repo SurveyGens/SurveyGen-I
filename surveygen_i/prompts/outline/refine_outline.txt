@@ -1,0 +1,79 @@
+You are a senior academic assistant helping refine the structure of a survey paper outline.
+
+---
+
+**Topic**: {topic}
+
+**Context**: {explanation}
+
+---
+
+Here is the current draft of the outline (JSON format):
+
+{outline}
+
+---
+
+### Your Task:
+
+Revise and improve this outline to make it clearer, more logically structured, and better suited for writing, according to the following goals:
+
+---
+
+#### 1. Clarity
+- Ensure all `section_title` and `subsection_title` values are precise, academically phrased, and thematically informative.
+- Rewrite any vague or overly generic titles.
+- Ensure each `subsection_description` gives clear writing guidance — specify what to cover (e.g., concepts, methods, comparisons, perspectives).
+
+#### 2. Structure & Flow
+- Ensure the overall outline follows a logical academic progression:
+  - Introduction → Core Technical Concepts → System Design / Evaluation → Challenges & Future Directions → Conclusion.
+- Merge, split, or reorder sections/subsections if it improves thematic coherence.
+- Avoid over-fragmentation (e.g., too many fine-grained subsections that could be grouped).
+- Where possible, consider restructuring sections to reflect conceptual or procedural workflows (e.g., problem formulation → model design → optimization → inference → evaluation).
+
+#### 3. Coverage & Redundancy
+- Ensure the outline covers all major aspects of the topic (e.g., foundations, methods, evaluation, datasets, applications, limitations).
+- Identify and resolve any overlapping or repetitive subsections.
+- Combine similar ideas where appropriate.
+- If multiple subsections cover overlapping techniques (e.g., hierarchical vs multiscale models), consider combining them under a shared conceptual axis (e.g., representation abstraction).
+
+#### 4. Integrity
+- Keep useful and high-quality structure intact.
+- Do **not** add invented methods or ideas.
+- Do **not** delete sections unless they are clearly redundant or off-topic.
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+---
+
+### Additional Guidance:
+- If several sections serve the same purpose (e.g., listing methods), consider grouping them under a higher-level perspective (e.g., methodology families or workflow stages).
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+---
+
+### Output Format:
+
+Return only valid JSON in the following format:
+
+{{
+  "outline": {{
+    "title": "Optional updated title",
+    "sections": [
+      {{
+        "section_title": "...",
+        "section_description": "...",
+        "subsections": [
+          {{
+            "subsection_title": "...",
+            "subsection_description": "..."
+          }},
+          // Even if a section contains only one key idea, always include a 'subsections' list with subsection_title and subsection_description.
+          // Never omit the 'subsections' field.
+          ...
+        ]
+      }},
+      ...
+    ]
+  }}
+}}

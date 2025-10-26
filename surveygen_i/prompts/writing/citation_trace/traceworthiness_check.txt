@@ -1,0 +1,68 @@
+You are assisting in academic survey writing.
+
+We are currently writing a subsection titled: "{subsection_title}"
+
+This subsection focuses on the topic: {subsection_description}
+
+Below is a paragraph retrieved from related literature. It may contain one or more inline citations".
+
+## Paragraph
+'{content}'
+
+## Guidance
+Your task is to identify **all citation markers** (have format like "(Ge et al., 2023)", "[Ge et al., 2023]", "[15]", "(Zhang et al., 2022; Wang et al., 2023)") that appear in the content.
+
+1. If the marker includes **multiple citations** (e.g., multiple references separated by commas or semicolons), **split them** and analyze each one independently.
+2. For each **single citation**, return:
+   - `"marker"`: the exact citation as it appears (with parentheses or brackets).
+   - `"traceworthy"`: true if the reference may contribute meaningfully to writing the subsection "{subsection_title}".
+   - `"reason"`: explain how or why this citation is relevant to the subsection topic.
+
+---
+
+### Important Notes
+
+- Only extract citations that appear **in the paragraph above**.
+- **Do not include example citations in the Guidance of the prompt** : (e.g., "(Ge et al., 2023)", "[Ge et al., 2023]", "[15]", "(Zhang et al., 2022; Wang et al., 2023)").
+- Do not fabricate or infer citations not present in the paragraph.
+
+---
+
+### Traceworthy Criteria
+
+Mark a citation as `traceworthy: true` if **it contributes to the understanding, explanation, comparison, or context** of the topic "{subsection_title}", including:
+
+- Origin or core description of a method, model, dataset, architecture, or framework
+- Demonstrations of usage, effectiveness, or evaluation of relevant techniques
+- Trends, design decisions, common practices, or shifts in the field
+- Comparisons, critiques, or implementation insights
+- Supporting evidence that may help justify, expand, or contrast ideas in this subsection
+
+You may mark `traceworthy: false` if the citation:
+- Supports a detail that is peripheral to the subsection’s conceptual goals
+- Refers to standard/common knowledge unrelated to the subsection’s topic
+- Has no clear relevance to the writing of this subsection
+
+---
+
+### Output Format
+
+Return a list like this:
+
+
+[
+  {{
+    "marker": "(Zhang et al., 2022)",
+    "traceworthy": true,
+    "reason": "The citation may point to the origin of a key architecture discussed in the paragraph."
+  }},
+  {{
+    "marker": "[14]",
+    "traceworthy": false,
+    "reason": "This citation supports a minor detail not central to the survey’s argument."
+  }}
+]
+
+If **no citations** are found, return an empty list: `[]`.
+
+

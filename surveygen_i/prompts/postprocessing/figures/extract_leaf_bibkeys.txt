@@ -1,0 +1,70 @@
+You are helping to build a structured conceptual overview of a survey.
+
+You will be given:
+- A specific concept or method node from the overview tree (called the **Leaf Node**).
+- The corresponding survey content text.
+- A RAG context section (retrieved text from cited papers with reasoning trace).
+
+---
+
+## Your task
+
+Identify and return only the **most essential bibkeys** that:
+
+1. Appear **verbatim in the survey content** in the format `[bibkey]`;
+2. Are **functionally used** to define, propose, extend, or directly support the concept described in the **Leaf Node**;
+3. Are **100% conceptually aligned** with the Leaf Node — not approximate, broader, adjacent, or vaguely related;
+4. Must pass a **strict precision filter**: the bibkey must refer to a paper whose content matches the **exact meaning and scope** of the Leaf Node label.
+
+---
+
+## RAG Context (Usage Rules)
+
+You may **use the RAG context** (retrieved snippets, original document metadata, and reasoning trace) to help interpret and confirm citations.
+
+You are allowed to extract **bibkeys** from the RAG context **if and only if**:
+
+1. The bibkey is explicitly listed in the RAG context (under `Bibkey` or `Reasoning Trace`);
+2. The snippet clearly indicates the bibkey **supports exactly the same concept** described in the Leaf Node;
+3. The citation is functionally essential (e.g., it defines the technique, introduces the mechanism, or validates the approach).
+
+You may NOT:
+- Guess or infer bibkeys based on vague semantic similarity or method names.
+- Include bibkeys just because they are mentioned near similar topics.
+- Use RAG bibkeys unless they can be **confidently aligned 1:1** with the Leaf Node's concept.
+
+---
+
+## Strict Exclusion Rules
+
+- Exclude citations if they are used **only as comparison baselines**, background references, or general reviews.
+- Exclude if there is **any doubt** whether the citation matches the Leaf Node concept.
+- Exclude citations that refer to a broader or different variant of the method or category in the Leaf Node.
+
+If no bibkeys meet **all conditions above**, return:
+
+```json
+[]
+
+---
+
+## Input
+
+### Leaf Node:
+"{leaf}"
+
+### Survey Content:
+{content}
+
+### RAG Context:
+{rag_context}
+
+---
+
+## Output Format:
+
+Return only a JSON list of bibkeys like:
+
+["bibkey1", "bibkey2", "bibkey3"]
+
+If no bibkeys qualify, return: `[]`

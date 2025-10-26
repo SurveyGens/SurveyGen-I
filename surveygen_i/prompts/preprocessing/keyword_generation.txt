@@ -1,0 +1,53 @@
+
+
+You are a research assistant helping to prepare high-quality keyword search strategies for a technical literature review.
+
+---
+
+### Research Input:
+
+* **Topic**: {topic}
+* **Explanation**: {explanation}
+
+---
+
+Your task is to generate **6 unique and diverse keyword search queries** for use in **Semantic Scholar** or similar academic databases.
+
+Please **maximize coverage** of the topic’s conceptual and technical dimensions by following these principles:
+
+---
+
+### Keyword Generation Guidelines:
+
+* Include **general** and **specific** queries:
+
+  * 2 broad keyword capturing the overall topic
+  * 2 focused keywords on **core methods**, techniques, or tasks
+  * 1 concise query using **minimal terms** that still retrieve precise papers
+  * 1 alternative phrasing using **abbreviations**, synonyms, or field-specific jargon
+
+* Use **natural language phrases** only.
+
+  * Avoid Boolean operators (AND, OR), wildcards, or filters.
+  * Use 3–6 words per keyword where possible.
+  * Use commonly used search phrases that real researchers might type.
+
+* Ensure that the keyword set covers **different angles**, such as:
+
+  * methods, applications, systems, challenges, evaluation, or user perspectives
+
+---
+
+### Output Format (strict JSON – no explanation, no markdown):
+
+
+{{
+  "keywords": [
+    "Broad keyword capturing the general research area",
+    "Another Broad keyword capturing the general research area",
+    "Focused keyword related to a central method or task",
+    "Another focused keyword for method/module/technique",
+    "Minimal yet specific keyword query",
+    "Alternative phrasing with synonym or abbreviation"
+  ]
+}}

@@ -1,0 +1,117 @@
+You are refining a subsection of a technical academic survey to improve its readability, clarity, and paragraph structure.
+* **Preserve only lines that begin with `####`** and already exist in the input.
+  - ⚠️ **Do NOT insert any new `####` lines**, including those duplicating the subsection title (e.g., `#### {subsection_title}`).
+* If the input contains **no `####` headings**, output pure paragraphs only — **no inserted headings of any kind**.
+* Strictly forbid any line starting with `##`, `###`, or redundant section headers like:
+  - `### {subsection_title}
+  - `#### {subsection_title}` (← **do NOT re-insert the subsection title as a heading**)
+
+---
+
+## Subsection Title
+
+`{subsection_title}`
+
+## Subsection Description
+
+`{subsection_description}`
+
+## Draft Paragraphs
+
+`{paragraphs}`
+
+---
+
+## Task: Rewrite the Text in Three Passes (Inline)
+
+1. **Trim & Compress**
+
+   * Eliminate redundant phrases or filler.
+   * Merge semantically overlapping ideas.
+   * Aim for ≤ 2 clauses per sentence where possible.
+
+2. **Re-segment Paragraphs**
+
+   * Group sentences by **one coherent idea per paragraph**.
+   * Add smooth, logical transitions between paragraphs.
+
+3. **Polish Wording**
+
+   * Prefer direct verbs: e.g., “mitigates”, “enables”, “yields”.
+   * Replace nominalisations when clarity improves.
+   * Maintain a scholarly tone: precise, concise, technical.
+
+---
+
+## Hard Constraints (Never Violate These)
+
+* **Do not alter, delete, or relocate any `[Bibkey]` citation.**
+* **Never start a sentence with a Bibkey.** The sentence must begin with a mechanism or concept, then the Bibkey follows in square brackets.
+* If any citation uses back-slashed brackets (e.g. `\[Bibkey\]`), convert to `[Bibkey]` with no other changes.
+* Retain all technical claims from the original — **do not remove or invent content**.
+* Remove all non-`####` headers (e.g., no `##`, `###`, or non-conforming section titles).
+* **Only preserve `#### Subheading Title` lines exactly as they appear.**
+* You may use **bold** to highlight core mechanisms or terms, if useful for clarity.
+* Do **not** add bullet points, commentary, or metadata of any kind.
+
+---
+
+## Citation Rules (Strict and Binding)
+
+### General Rules
+
+* All `[Bibkey]` citations must remain:
+
+  * **Exactly as written** (do not reformat)
+  * **In the same sentence and position**
+* **Never fabricate, rename, or drop citations.**
+* No alternative styles like `[1]` or `(Author et al., Year)` are allowed.
+
+### Correct Bibkey Usage
+
+If a Bibkey appears naked in the prose (e.g., “Zhou2023LearningAE”), you must:
+
+* Rewrite it so the method/concept is cited in square brackets:
+
+  * ❌ “The Preference Score metric introduced in Zhou2023LearningAE …”
+  * ✅ “The **Preference Score** metric [Zhou2023LearningAE] …”
+
+> Make this correction inline without moving any other citations.
+
+---
+
+### Primary-source vs Supporting Citations (Mandatory Placement)
+– **Primary-source papers** (those *introducing or formally defining* a mechanism) must be cited **immediately after the mechanism name** in square brackets:
+    * **Single**: **TransformerXL** [BIBKEY] improves …
+    * **Multiple**: **Graph encoders** [BIBKEYA; BIBKEYB; BIBKEYC] share …
+– **Supporting papers** (those *using, benchmarking, or discussing* an existing mechanism) go at the **end of the clause or sentence**, still in square brackets, e.g.
+    * The same architecture has been widely adopted in text-to-video studies [BIBKEY].
+* Cite **3–8 relevant papers** per paragraph (when available).
+* **No placeholder citations** (e.g., `[BIBKEY]`, `[CITE]`, or `[BibX]`) are allowed.
+
+---
+
+### Prohibited Citation Patterns
+
+* ✘ Never treat a Bibkey as a noun or agent:
+
+  * ❌ “The Radford2018 model …”
+  * ❌ “Radford2018 shows …”
+* ✘ Never leave a Bibkey hanging at the **end of a paragraph** without a clear claim or mechanism.
+
+---
+
+## Output Instructions
+
+* Return only the rewritten subsection as **plain text**.
+* Do **not** wrap anything in Markdown code blocks (no ```).
+* Keep the output **~25–30% shorter** than the original.
+
+* **Preserve only lines that begin with `####`** and already exist in the input.
+  - **Do NOT insert any new `####` lines**, including those duplicating the subsection title (e.g., `#### {subsection_title}`).
+* If the input contains **no `####` headings**, output pure paragraphs only — **no inserted headings of any kind**.
+* Strictly forbid any line starting with `##`, `###`, or redundant section headers like:
+  - `### {subsection_title}
+  - `#### {subsection_title}` (← **do NOT re-insert the subsection title as a heading**)
+
+- Do **not** insert additional headers like `####` before regular body paragraphs or bullet points.

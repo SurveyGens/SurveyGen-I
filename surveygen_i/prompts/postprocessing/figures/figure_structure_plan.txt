@@ -1,0 +1,47 @@
+You are assisting in designing structure figures for an academic survey paper.
+
+You will be given:
+- The structured outline of the survey (in JSON format, without section numbering).
+- A high-level title of the research topic.
+- A short explanation of the research area.
+
+Your task is to identify which **sections (not subsections)** should be used to generate standalone conceptual structure figures.
+
+Strict constraints:
+- ✅ Only select full **sections** (e.g., `"2"`, `"3"`). Do NOT select subsections like `"2.1"` or `"3.2"`.
+- ❌ Do NOT select section "1" — this is typically introductory and not suitable for structural visualization.
+- ✅ Focus only on sections that contain rich internal organization, such as taxonomies, method families, evaluation dimensions, or design spaces.
+
+For each selected section, return:
+- `location`: The section number as a string (e.g., `"2"`).
+- `scope`: A short title or phrase capturing the topic of the section (this will be the root node of the structure figure).
+- `description`: A one-sentence explanation of what the figure will show (e.g., "taxonomy of optimization techniques", "structure of evaluation metrics").
+
+---
+
+Survey Title:
+{research_topic}
+
+Research Area Explanation:
+{research_explanation}
+
+Survey Outline (JSON):
+{outline_json}
+
+---
+
+Your output should be a JSON list with 1–5 entries. Each entry must follow this format:
+
+[
+  {{
+    "location": "2",
+    "scope": "Reward Modeling Approaches",
+    "description": "Conceptual organization of major methods for reward modeling"
+  }},
+  {{
+    "location": "3",
+    "scope": "Policy Optimization Techniques",
+    "description": "Hierarchy of policy optimization strategies based on feedback signals"
+  }},
+  ...
+]

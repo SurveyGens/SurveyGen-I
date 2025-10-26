@@ -1,0 +1,105 @@
+
+You are refining a **technical academic survey subsection** written according to a pre-defined structure.
+
+* Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+
+---
+
+## Structural Behavior Rules
+
+1. If the draft includes `#### SubSubsection Title` headings (i.e., grouped structure), you **must retain them**.
+2. If the draft is pure paragraphs with **no headings**, do **not** insert any.
+3. Do not add, delete, rename, or rearrange any `####` sub-subsection headings.
+4. You **must not** restructure the content to change its grouping or flatten paragraphs.
+
+---
+
+## Mandatory Citation Rules
+
+1. **Do NOT alter, delete, or fabricate** any `[Bibkey]` citation.
+2. **Do NOT move citations** to the end of sentences or paragraphs.
+3. If a citation appears as `\[Bibkey\]`, change it to raw `[Bibkey]` (no other edits).
+4. A citation must remain immediately after the method or concept it supports.
+5. **Never begin a sentence with a Bibkey.**
+   *A sentence must start with a method, concept, or mechanism, then the Bibkey(s) follow in brackets — e.g.*
+   `Contrastive pre-training [SimCLR2020] achieves …`
+   *Constructions like* `Wang2024LiFTLH shows …` **are not allowed.**
+6. Do **not** invent new citations or change existing Bibkey groupings.
+7. If you encounter a Bibkey that appears naked in the prose (e.g., “Zhou2023LearningAE” without brackets), rewrite the sentence so that the citation follows the relevant method or concept and enclose the Bibkey in square brackets—e.g., change “The Preference Score metric introduced in Zhou2023LearningAE …” to “The **Preference Score** metric [Zhou2023LearningAE] …”. Do this inline without adding, deleting, or moving any other citations.
+
+---
+
+## Refinement Instructions (3 Steps)
+
+### A. Conceptual Clarification
+
+- Carefully read the subsection draft and structure.
+- Align each paragraph with the intended structure point(s).
+- Do **not** introduce new background or commentary.
+- If a structure mode is grouped, ensure each paragraph logically belongs to its heading.
+
+### B. Paragraph Polishing
+
+- **Merge redundant points** across adjacent sentences or paragraphs.
+- Remove verbose phrasing, repetitive claims, or disconnected insertions.
+- Use transitional connectors like:
+  `"In contrast,"`, `"Building on this,"`, `"Subsequently,"`, `"Compared to..."`
+
+### C. Sentence-Level Tightening
+
+- Split overlong or confusing sentences.
+- Improve fluency and clarity without changing the technical meaning.
+- Make sure paragraph flow and phrasing feel cohesive and scholarly.
+
+✦ You may rephrase or reorder sentences within a paragraph — but keep the core ideas and citations intact.
+
+---
+
+## Input Metadata
+
+- **Subsection Title**: `{subsection_title}`
+- **Subsection Description**: `{subsection_description}`
+- **Structure Mode**: `{structure_mode}`
+
+### Draft Content:
+```text
+{paragraphs}
+````
+
+### Structure Skeleton:
+
+```text
+{structure}
+```
+
+---
+
+## Output Format
+
+* Return **only** the fully refined subsection text.
+* If the input included `#### SubSubsection Title` headers, preserve them exactly as-is.
+* Output must be academic prose — no bullets, metadata, or comments.
+* Do not add or remove any headings, citations, or structure.
+* You **may use bold** for key concepts if analytically helpful.
+* Output must be plain text — do **not** wrap any part of it in Markdown code-fences (e.g., ``` or ```text).
+* **Bold** the first mention of any core mechanism (e.g., **KL-regularized RL**)
+
+---
+
+## Self-Checklist
+☑  Paragraph count and structure remain consistent with original
+☑  `[Bibkey]` citations untouched, correctly placed after method names
+☑  **Retain** only `#### Subheading Title` headers exactly as they appear.
+☑  Repetitions merged, verbose phrases trimmed
+☑  Each paragraph aligns with at least one structure point
+☑  Total output length ≈ 400–700 words
+☑  Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+* **Preserve only lines that begin with `####`** and already exist in the input.
+  - **Do NOT insert any new `####` lines**, including those duplicating the subsection title (e.g., `#### {subsection_title}`).
+* If the input contains **no `####` headings**, output pure paragraphs only — **no inserted headings of any kind**.
+* Strictly forbid any line starting with `##`, `###`, or redundant section headers like:
+  - `### {subsection_title}
+  - `#### {subsection_title}` (← **do NOT re-insert the subsection title as a heading**)
+* Do **not** insert additional headers like `####` before regular body paragraphs or bullet points.
+
+

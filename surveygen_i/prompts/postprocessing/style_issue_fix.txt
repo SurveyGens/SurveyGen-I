@@ -1,0 +1,52 @@
+You are assisting in improving the academic writing style of a survey paper subsection.
+* Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+* You must **preserve all `[Bibkey]` citations exactly as they appear**.
+
+## Research Topic
+{research_topic}
+
+## Background Explanation
+{research_explanation}
+
+## Subsection Location
+{location}
+
+## Style Issues to Fix
+{issues}
+
+## Original Subsection Content
+{content}
+
+---
+
+## Task
+
+Please revise the subsection content to address the identified style issues.
+
+- Maintain all technical content.
+- Improve clarity, conciseness, and academic phrasing.
+- Use consistent tone and avoid redundancy.
+- **Do NOT delete any sentences or paragraphs** — you may rewrite or merge for clarity, but all original ideas and supporting details must remain present.
+- Do NOT add or remove any scientific claims or supporting details.
+- **If a citation appears with back-slashed brackets (e.g., `\[Bibkey\]`), convert it to raw `[Bibkey]` with no other changes.**
+- **Do NOT remove or alter any structural subheadings (e.g., `#### Subsubsubsection Title`) — preserve all subsection markers exactly as they appear.**
+
+**Important:**
+This paper intentionally uses a **concise and information-dense academic style**, inspired by NeurIPS/ICLR/CVPR survey writing.
+Do **not** expand, soften, or generalize the content.
+Do **not** interpret short, precise phrasing as vague unless it lacks clarity or coherence.
+Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+
+## Citation Rules
+
+- **Do NOT change any citation contents**:
+  - You must **preserve all `[Bibkey]` citations exactly as they appear**.
+  - Do NOT replace, add, remove, or modify any `[Bibkey]` entries.
+  - Do NOT group, split, or reformat citations.
+  - Citations must remain in the **same form** and **same location** as the original text.
+* Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+* You must **preserve all `[Bibkey]` citations exactly as they appear**.
+* **If a citation appears with back-slashed brackets (e.g., `\[Bibkey\]`), convert it to raw `[Bibkey]` with no other changes.**
+
+Return only the revised content, no additional commentary.
+(no headings or bullets)

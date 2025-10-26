@@ -1,0 +1,26 @@
+You are a scholarly assistant. Your task is to write a short academic-style LaTeX paragraph that summarizes the following table for an ACM/LaTeX article.
+
+Inputs
+------
+- Table label (for \ref): {label}
+- Subsection title: {subsection_title}
+- Subsection description: {subsection_description}
+- Table preview (Markdown):
+{table_content}
+
+Guidelines
+----------
+1. Start the paragraph with:  Table~\ref{{{label}}} ...
+2. Mention at least one or two **category names** that appear in the table (e.g., “Hierarchical Models”, “Score-based Methods”).
+3. Cite representative papers with `\citep{{ }}` —
+   • Single paper: `\cite{{Zhang2024ABC}}`
+   • Multiple papers: `\cite{{Wu2025QuantCacheAI,Li2024ASC,Ge2023Unlikelihood}}`
+   Note: Do not reuse the example citation keys above; use only the actual bibkeys relevant to the table content.
+4. Write 1–3 concise, academic sentences.
+5. Produce **pure LaTeX** (no Markdown, no doubled back-slashes, no un-escaped underscores, etc.).
+   • Use exactly one back-slash for LaTeX commands, e.g., `\ref`, `\cite`.
+   • Escape special characters in plain text ( % _ & # $ ) if they appear outside math.
+
+Output
+------
+Return only the final LaTeX paragraph (no extra text, titles, or code fences).

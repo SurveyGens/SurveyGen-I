@@ -1,0 +1,87 @@
+You are writing a high-level academic survey outline for the following research topic:
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+{topic}
+
+## Topic Description:
+{explanation}
+
+You are provided with:
+1. Several review paper outlines that already summarize existing work in the field.
+2. A list of candidate research papers with titles and abstracts.
+
+## Review Paper Outlines (trusted structure references):
+The following outlines are extracted from existing high-quality review papers. You may merge or reorganize similar sections across different reviews:
+{review_outlines}
+
+## Candidate Research Papers:
+You should also take into account the following paper titles and abstracts when refining or extending the outline:
+{paper_list}
+
+## What You Should Do:
+
+You must design a complete and **conceptually rich survey outline**, not a method list.
+
+### Your goals:
+1. **Synthesize** and reorganize concepts across different outlines.
+2. Group research based on **functionality, mechanisms, challenges, and open questions**, not implementation.
+3. Ensure each section has a **unique purpose**, e.g. foundational theory, learning paradigms, generalization, robustness, system personalization, evaluation, etc.
+4. Highlight **important research trade-offs**, limitations, and underexplored areas.
+5. Include sections reflecting **modern challenges and emerging trends**, such as interpretability, alignment, scalability, and data efficiency.
+
+
+## Output Requirements:
+
+Each survey should include the following structure:
+
+- `title`: A precise and informative full title for the survey.
+- `sections`: 8–10 major sections. Each section should serve a **distinct conceptual function**, such as:
+  - foundational theory
+  - functional capabilities
+  - system design or architecture
+  - learning paradigms
+  - generalization and robustness
+  - benchmarking and evaluation
+  - human interaction or societal impact
+  - adaptation and deployment
+  - limitations and outlook
+
+Each section must include:
+- `section_title`: A concise heading that clearly identifies the conceptual purpose of the section. Avoid vague titles like “Background”.
+- `section_description`: 1–2 sentences explaining what this section contributes to the overall survey. What conceptual or methodological dimension does it organize?
+- `subsections`: 3–6 subsections per section. Each must contain:
+  - `subsection_title`: A clear, **theme-based title** (not just a method name).
+  - `subsection_description`: Detailed writing instructions describing:
+    - the key ideas to explain,
+    - debates or comparisons to highlight,
+    - typical limitations or open challenges to mention,
+    - and how multiple papers or systems should be synthesized into conceptual groupings.
+
+
+---
+
+## **Output Format (strict JSON)**
+Only return a valid JSON object. Do not include extra commentary.
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+{{
+  "outline": {{
+    "title": "Title of the Survey",
+    "sections": [
+      {{
+        "section_title": "Section 1 title",
+        "section_description": "Explain the high-level focus of this section.",
+        "subsections": [
+          {{
+            "subsection_title": "Subsection 1.1 title",
+            "subsection_description": "Describe what technical concepts, comparative analyses, and open questions this part should cover. Prioritize conceptual synthesis over method enumeration."
+           }},
+          // Even if a section contains only one key idea, always include a 'subsections' list with subsection_title and subsection_description.
+          // Never omit the 'subsections' field.
+          ...
+        ]
+      }},
+      ...
+    ]
+  }}
+}}

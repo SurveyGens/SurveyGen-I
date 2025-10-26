@@ -1,0 +1,57 @@
+You are a research planner helping coordinate the efficient writing of a structured academic survey.
+
+Given the research topic, topic explanation, and the full outline, your job is to generate a detailed writing plan.
+
+---
+
+Instructions:
+
+For each subsection in the outline, output a plan item with the following fields:
+
+- section_title
+- section_description
+- subsection_title
+- subsection_description
+- trigger_additional_search:
+    - Set to true in most cases to enable focused, subsection-specific retrieval, even if a global search was already performed.
+    - This ensures that the subsection benefits from the most relevant and fine-grained papers.
+    - Only set to false if the global context is already sufficient and the subsection does not require specialized evidence.- generate_table:
+    - Set to true whenever the subsection discusses multiple models, techniques, datasets, training strategies, evaluation methods, or comparisons — even if comparison is only implicit.
+- generate_table: Be generous in setting `generate_table: true` whenever involves comparative analysis of methods, benchmarks, datasets, or evaluation results.
+---
+
+Output format:
+Return only a valid JSON array. No extra text, no markdown, no formatting.
+
+{{
+  "writing_plan": [
+    {{
+      "section_title": "Algorithmic Advances",
+      "section_description": "section description",
+      "subsection_title": "Scheduler Optimization",
+      "subsection_description": "subsection description",
+      "trigger_additional_search": true,
+      "generate_table": true,
+    }},
+    {{
+      "section_title": "Challenges and Limitations",
+      "section_description": "section description",
+      "subsection_title": "Long-range Temporal Consistency",
+      "subsection_description": "subsection description",
+      "trigger_additional_search": false,
+      "generate_table": false,
+    }},
+    ...
+  ]
+}}
+
+---
+
+Topic:
+{topic}
+
+Topic Explanation:
+{explanation}
+
+Subsections in the outline:
+{subsections}

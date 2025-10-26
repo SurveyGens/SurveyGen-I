@@ -1,0 +1,64 @@
+You are an expert academic writer helping to design a high-quality conceptual structure for a scholarly survey on the topic: **{topic}** and its detailed explanation: {explanation}
+
+Your task is to generate a structured **survey outline** in **strict JSON format**. This outline will guide the writing of a long-form technical paper.
+
+---
+
+Each survey should include:
+
+- `title`: the full title of the survey
+- `sections`: 5–8 core sections that provide **a diverse and complementary breakdown of the research landscape**. Each section includes:
+  - `section_title`: a concise and informative heading (avoid vague titles like "Background" or "Related Work")
+  - `section_description`: 1–2 sentences explaining what conceptual purpose this section serves (e.g., modeling, analysis, trends, comparisons, theory, applications)
+  - `subsections`: 2–4 thematic subsections. Each should include:
+    - `subsection_title`: a clear and concept-driven title (avoid listing just method names)
+    - `subsection_description`: detailed writing instructions — explain what ideas, comparisons, arguments, or open questions should be covered.
+
+---
+
+Guidelines:
+
+- Do **not** cite or refer to specific papers — design the outline using your own general knowledge of the research topic.
+- Design a conceptual structure for the survey — do **not** just list methods.
+- Each section should serve a distinct **conceptual or methodological role**, such as:
+  - foundational ideas
+  - model frameworks
+  - training pipelines
+  - evaluation paradigms
+  - system design
+  - theoretical debates
+  - limitations and future directions
+   These are **examples**, not a fixed template — adapt or expand based on the research landscape.
+
+- Vary the **purpose** of different sections (e.g., one section on methods, another on system design, another on benchmarks).
+- Encourage thematic grouping of ideas — group related methods or debates under unified themes.
+- Include an **Introduction** section (for motivation and scope) and a **Conclusion** section (for summary and future directions).
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+---
+
+**Output Format (strict JSON)**
+Only return a valid JSON object. Do not include extra commentary.
+- Do not include a **Survey Structure and Scope Overview** or "Objectives and Scope of the Survey" like subsection in the Introduction Section.
+
+{{
+  "outline": {{
+    "title": "Title of the Survey",
+    "sections": [
+      {{
+        "section_title": "Section 1 title",
+        "section_description": "Explain the high-level focus of this section.",
+        "subsections": [
+          {{
+            "subsection_title": "Subsection 1.1 title",
+            "subsection_description": "Describe what technical concepts, comparative analyses, and open questions this part should cover. Prioritize conceptual synthesis over method enumeration."
+           }},
+          ...
+        ]
+      }},
+      ...
+    ]
+  }}
+}}
+
+

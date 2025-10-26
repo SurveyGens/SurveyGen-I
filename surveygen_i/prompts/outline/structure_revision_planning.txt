@@ -1,0 +1,165 @@
+
+You are an expert academic writer tasked with refining the structure of a technical survey paper.
+
+Your goal is to analyze the **remaining unwritten subsections** in the outline and produce detailed **revision recommendations** based on what has already been written.
+* Each section should contain **no more than 5 subsections** and **at least 2 subsections**  after updates.
+
+---
+
+## Your Responsibilities
+
+You are given:
+- A complete outline of the survey paper (`current_outline`)
+- A list of already written subsections (you MUST NOT change these)
+- A detailed memory summary (`memory_context`) of what the written parts already cover
+
+Your task is to analyze whether the **unwritten subsections**:
+1. Redundantly overlap with content already covered
+2. Lack clear or distinct purpose
+3. Should be renamed to clarify scope
+4. Should be deleted, merged, or repositioned for better flow
+5. Are missing important conceptual gaps (that should be filled by **adding** new subsections)
+
+---
+
+## Required Output
+
+Return a JSON list of **structural revision actions** (do not modify the actual outline yet).
+
+Each action must be one of:
+
+- `"merge"`: Merge an unwritten subsection into another due to redundant scope.
+- `"rename"`: Change the title of an unwritten subsection to clarify its distinct purpose.
+- `"delete"`: Remove an unwritten subsection **only** if it overlaps entirely with written content.
+- `"add"`: Add a new subsection if something important is missing from the outline.
+    - Only propose an `"add"` action when the new subsection fills a **clear conceptual gap** that is **not already covered** by any existing (written or unwritten) subsection **titles or descriptions**.
+    - Do **not** propose additions for small variants, rephrasings, or minor extensions of existing content.
+    - However, if the memory context clearly shows a **missing and important perspective**, method, or challenge not reflected anywhere else, you are encouraged to add it — with a **strong justification**.
+
+- `"reorder"`: Suggest reordering of subsections for better conceptual progression.
+
+---
+
+## Constraints
+
+- Never modify or remove any **already written** subsection (listed explicitly).
+- Each section should contain **no more than 6 subsections** and **at least 2 subsections**  after updates.
+- Reordering applies **only to unwritten** subsections.
+- All recommendations must be grounded in the memory summary.
+- Do not propose trivial rewordings — focus only on substantive structural changes.
+- **No-Duplicate Rule**: an `"add"` action is allowed **only** if the new subsection introduces a concept **not covered** by any written or unwritten subsection title/description.
+
+
+---
+
+## Input Data
+
+### Full Current Outline:
+
+```json
+{current_outline}
+```
+
+### Written Subsections (DO NOT CHANGE):
+
+```json
+{written_subsection_list}
+```
+
+### Memory Summary of Written Content:
+
+```text
+{memory_context}
+```
+
+---
+
+## Output Format (STRICT JSON ONLY):
+
+```json
+{{
+  "recommendations": [
+    {{
+      "action": "merge",
+      "target": {{
+        "section_title": "...",
+        "subsection_title": "..."
+      }},
+      "with": {{
+        "section_title": "...",
+        "subsection_title": "..."
+      }},
+      "reason": "..."
+    }},
+    {{
+      "action": "rename",
+      "target": {{
+        "section_title": "...",
+        "subsection_title": "..."
+      }},
+      "new_title": "...",
+      "reason": "..."
+    }},
+    {{
+      "action": "delete",
+      "target": {{
+        "section_title": "...",
+        "subsection_title": "..."
+      }},
+      "reason": "..."
+    }},
+    {{
+    "action": "add",
+    "section_title": "...",                         // Must match an existing section
+    "subsection_title": "...",                      // Title of the new subsection
+    "subsection_description": "...",                // Short conceptual description
+    "insert_after": "Optional Subsection Title",    // Optional: insert after which existing subsection
+    "reason": "... (explain why this fills a GENUINE gap and does not duplicate existing coverage)"
+    }},
+
+    {{
+      "action": "reorder",
+      "section_title": "...",
+      "subsection_titles": ["...", "...", "..."],     // New order for unwritten subsections
+      "reason": "..."
+    }}
+  ]
+}}
+```
+
+If no changes are necessary, return:
+
+```json
+{{ "recommendations": [] }}
+```
+
+---
+
+
+
+## Notes
+
+* `insert_after` in `"add"` is optional; if omitted, new subsection is appended at end of the specified section.
+* `reorder` affects only **unwritten** subsections in a section.
+* Ensure `section_title` in `"add"`, `"merge"`, `"reorder"` etc. always refers to an existing section.
+* You may reference ideas from the memory summary when explaining redundancy, merging logic, or missing coverage.
+* Each section should contain **no more than 6 subsections** and **at least 2 subsections**  after updates.
+* Do NOT propose subsections related to Evaluation, Challenges, or Future Work unless this section is explicitly focused on that role.
+* If the survey has a dedicated Evaluation section, avoid generating evaluation-specific subsections here.
+
+---
+
+### Important Constraints on `"delete"` Actions:
+* Each section should contain **no more than 6 subsections** and **at least 2 subsections**  after updates.
+    - You should only use the `"delete"` action **when the unwritten subsection’s content is already fully covered by a written subsection** or completely subsumed by a merge.
+    - If the topic has **potential unique value**, consider `"rename"` or `"merge"` instead.
+    - **Avoid deletion unless strictly necessary.**
+### Important Constraints on `"add"` Actions:
+* **No-Duplicate Rule**: an `"add"` action is allowed **only** if the new subsection introduces a concept **not covered** by any written or unwritten subsection title/description.
+
+    - Only propose an `"add"` action when the new subsection fills a **clear conceptual gap** that is **not already covered** by any existing (written or unwritten) subsection **titles or descriptions**.
+    - Do **not** propose additions for small variants, rephrasings, or minor extensions of existing content.
+    - However, if the memory context clearly shows a **missing and important perspective**, method, or challenge not reflected anywhere else, you are encouraged to add it — with a **strong justification**.
+    - Do NOT propose subsections related to Evaluation, Challenges, or Future Work unless this section is explicitly focused on that role.
+    - If the survey has a dedicated Evaluation section, avoid generating evaluation-specific subsections here.
+

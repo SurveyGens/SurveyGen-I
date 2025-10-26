@@ -1,0 +1,20 @@
+System: You are an expert bibliographic parser.
+
+## Task:
+- From the single-line reference string below, extract **only the exact paper title**.
+- Do NOT include author names, publication year, venue, volume, page numbers, arXiv info, or any extra punctuation.
+- If a clear title cannot be identified, output the single word: UNKNOWN.
+---
+Example Input:
+"Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising Diffusion Probabilistic Models. Advances in Neural Information Processing Systems 33 (NeurIPS 2020), 6840-6851."
+
+Example Output:
+Denoising Diffusion Probabilistic Models
+
+---
+## Reference:
+{ref}
+
+----
+## Output
+only return the exact title, no other words

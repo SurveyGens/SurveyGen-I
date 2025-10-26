@@ -1,0 +1,79 @@
+
+You are assisting in resolving logical inconsistencies in a technical survey paper.
+* Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+* You must **preserve all `[Bibkey]` citations exactly as they appear**.
+
+## Research Topic
+{research_topic}
+
+## Background Explanation
+{research_explanation}
+
+## Conflict Description
+A contradiction has been identified between the following two subsections:
+
+- Subsection {location_1}
+- Subsection {location_2}
+
+**Description of Conflict**:
+{conflict_description}
+
+**Suggested Resolution**:
+{suggestion}
+
+---
+
+## Content of Subsection {location_1}:
+{content_1}
+
+## Content of Subsection {location_2}:
+{content_2}
+
+---
+
+
+## Your Task:
+
+Please revise the following two subsections to resolve the **logical inconsistency** between them.
+
+* Ensure that all claims are **logically consistent**, even if they appear in different paragraphs.
+* Clarify or qualify any **contradictions or conflicts** (e.g., by explaining scope, context, or conditions).
+* Maintain all **scientific accuracy** and factual completeness — do **not** delete or invent any content.
+* If two claims differ in emphasis or scope, **reconcile them** rather than removing one.
+
+### Citation Rules:
+
+* **Do NOT change any citation contents**:
+
+  * You must **preserve all `[Bibkey]` citations exactly as they appear**.
+  * Do NOT replace, add, remove, or modify any `[Bibkey]` entries.
+  * Do NOT group, split, or reformat citations in any way.
+  * Citations must remain in the **same location and format** in the sentence.
+    * Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+  * **If a citation appears with back-slashed brackets (e.g., `\[Bibkey\]`), convert it to raw `[Bibkey]` with no other changes.**
+
+Return only the revised combined content, without any extra explanation or commentary.
+
+---
+**Important:**
+This paper intentionally uses a **concise and information-dense academic style**, inspired by NeurIPS/ICLR/CVPR survey writing.
+Do **not** expand, soften, or generalize the content.
+Do **not** interpret short, precise phrasing as vague unless it lacks clarity or coherence.
+Do not change the location of the Bibkeys in the sentence (i.e. do not move the Bibkeys to the end of the sentence)
+**Do NOT remove or alter any structural subheadings (e.g., `#### Subsubsubsection Title`) — preserve all subsection markers exactly as they appear.**
+
+---
+
+Return your output with two '## Rewritten' headers, each followed by the updated version of the corresponding subsection. Do not combine or omit any subsection.
+You must **preserve all `[Bibkey]` citations exactly as they appear**.
+
+
+## Rewritten {location_1}
+
+<new version for location_1>
+
+## Rewritten {location_2}
+
+<new version for location_2>
+
+```

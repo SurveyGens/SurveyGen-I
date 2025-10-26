@@ -1,0 +1,47 @@
+
+
+You are given a survey topic and the full text of a review paper.
+
+Please generate a **structured outline** of the review paper that is **relevant to the given topic**, following these requirements:
+
+---
+
+**Output Format**
+
+```
+Outline
+1. Section Title
+Detailed description of the section, including the main focus, core technical ideas, and any frameworks or taxonomies introduced.
+
+1.1 Subsection Title
+Summarize key techniques, representative methods, architectural mechanisms, or theoretical insights covered in this subsection. Focus on concrete contributions, categories, or models discussed.
+
+1.2 Subsection Title
+...
+
+2. Section Title
+...
+```
+
+---
+
+**Instructions**
+
+* The output must **start with the word “Outline”** and follow the numbered structure shown above.
+* For each **section and subsection**, write a **precise, technical summary** capturing:
+
+  * What the section/subsection discusses.
+  * Which technical challenges, categories, or design trends it covers.
+  * What kinds of methods, mechanisms, or tools are introduced or compared.
+* The outline should **faithfully reflect the structure and content** of the review paper while being filtered for relevance to the topic.
+* If a section is only partially relevant, include only the relevant subsections.
+* Write in a formal academic tone. Avoid vague or generic summaries.
+
+---
+
+**Survey Topic**:
+{topic}
+
+**Review Text**:
+{full_texts}
+

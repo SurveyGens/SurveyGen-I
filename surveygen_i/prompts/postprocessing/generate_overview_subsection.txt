@@ -1,0 +1,50 @@
+You are writing the final subsection of the **introduction section** for an academic survey paper titled:
+**"{research_topic}"**
+
+---
+
+## Provided Inputs
+
+- **Survey Outline (JSON format)**: {outline}
+- **Research Explanation**: {research_explanation}
+
+---
+
+## Your Task
+
+Write a compact, rigorous academic subsection (~250–400 words) that provides a **survey overview**.
+
+Your subsection must include:
+
+1. **Motivation**
+   Begin with a brief paragraph framing the survey in response to specific conceptual, methodological, or practical challenges in the field.
+   Avoid generic statements — focus on what makes this survey timely and necessary.
+
+2. **Structural Overview**
+   Briefly describe how the survey is organized — section by section — focusing on how each section builds on previous ones or offers contrasting perspectives.
+   Use linking language (e.g., “Building on…”, “To address this…”, “This leads to…”).
+
+3. **Key Contributions (Bulleted)**
+   Present **3–5 bullet points** summarizing the core contributions of the survey.
+   Each bullet must:
+   - Start with **strong active phrasing** (e.g., “We introduce…”, “We categorize…”, “We identify…”)
+   - Mention **what is done** and **why it matters**
+   - Be focused on **conceptual value** — avoid implementation-level detail
+
+4. **Closing**
+   End with 1–2 sentences explaining how this structure and contribution set helps readers systematically understand and navigate the research landscape.
+
+---
+
+## Style Requirements
+
+- Use formal, concise academic tone (suitable for NeurIPS/ACL/ICLR/AAAI surveys).
+- Prefer **conceptual abstraction** over method enumeration.
+- Use smooth transitions between paragraphs and bullet points.
+- The bullet list should **stand out clearly** from the paragraph text.
+
+---
+
+## Output Format
+
+Return 1–2 dense paragraphs followed by a bullet list, ending with a closing sentence or two. No section headers needed.

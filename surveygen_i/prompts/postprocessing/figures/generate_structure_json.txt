@@ -1,0 +1,95 @@
+You are assisting in constructing a conceptual structure for **one section** of an academic survey.
+
+You will be given:
+- A section title.
+- A short description of what the section is about.
+- The full textual content of its subsections.
+- Retrieved context from relevant academic papers (RAG).
+
+Your task is to generate a **nested JSON object** representing the key conceptual structure within this section. This structure should reflect important groupings such as categories of methods, architectural variants, sub-dimensions, or theoretical ideas.
+
+## Guidelines:
+- Use a nested JSON format (dictionaries only, no lists).
+- Do **not** merge across sections — only organize the content of the current section.
+- Use 1–3 levels of nesting for conceptual clarity.
+- At the leaf node level, use key-value pairs of the form:
+- Node values must **Be short labels (≤ 4 words)**
+  `"Label [3.1]": "Label [3.1]"`
+  This format ensureas that the label is preserved both for structure and for downstream enrichment.
+
+- You may group together concepts from multiple subsections (e.g., [3.1, 3.2]) if they share a theme — but keep this within the section.
+
+- Do **not** include bibkeys or long text in this step — only conceptual structure.
+
+- Keep all node labels **concise** (ideally under 4 words).
+
+- **Leaf node values must be strings**, and:
+   - Must be short descriptive labels (≤ 4 words).
+   - Must include one or more section number references (e.g., `[1.2]`, `[2.1, 3.3]`) **to indicate where in the paper this concept appears.**
+   - Must use the exact format: `"Concept Label [1.2]" : "Concept Label [1.2]"`.
+   - **Do NOT omit the section label** under any circumstance.
+
+- Use concept-oriented labels that generalize the type, category, or mechanism a method belongs to.
+    Even if a famous method is discussed, your node should describe what it is, not what it is called.
+
+- Do not use full paper titles or method names as node labels.
+    ❌ Avoid: "GNNExplainer [3.1]": "GNNExplainer [3.1]"
+    ✅ Prefer: "Graph Explanation Methods [3.1]": "Graph Explanation Methods [3.1]"
+
+    ❌ Avoid: "DINO [2.2]": "DINO [2.2]"
+    ✅ Prefer: "Self-Supervised Vision Models [2.2]": "Self-Supervised Vision Models [2.2]"
+
+
+
+---
+
+## Section Title:
+{title}
+
+## Section Description:
+{description}
+
+## Section Content (by subsection):
+{content_blocks}
+
+## Retrieved Paper Context (RAG):
+{rag_contexts}
+
+---
+
+## Output:
+A valid nested JSON structure capturing the conceptual organization of this section.
+
+- Use nested dictionaries for conceptual groupings (e.g., categories, techniques).
+- **ONLY** At the leaf node level, use key-value pairs like:
+
+  "Label [3.1]": "Label [3.1]"
+
+This format ensures the label is preserved both as a node name and for downstream enrichment steps.
+
+
+## **Structure Formatting Rule:**
+    - Only the **leaf-level entries** (i.e., the most specific subtopics or techniques) should include section markers like `[2.1]` or `[3.2]`. These markers indicate the exact subsection where the concept is discussed.
+    - Leaf nodes refer to the most specific entries in the conceptual hierarchy — they do not contain any child elements. These are the terminal nodes in the JSON tree and must contain a concise label followed by section references, e.g., "Direct Preference Optimization [2.2]".
+    - **Intermediate nodes** (used for grouping or logical categorization) **must not include any section markers**.
+
+
+---
+
+## Example:
+{{
+  "Reward Modeling Techniques": {{
+    "From Demonstrations": {{
+      "Inverse Reinforcement Learning [2.1]": "Inverse Reinforcement Learning [2.1]",
+      "Behavior Cloning with Reward Extraction [2.1]": "Behavior Cloning with Reward Extraction [2.1]"
+    }},
+    "From Preferences": {{
+      "Pairwise Comparison Models [2.2]": "Pairwise Comparison Models [2.2]",
+      "Direct Preference Optimization [2.2]": "Direct Preference Optimization [2.2]"
+    }},
+    "Hybrid Approaches": {{
+      "Demonstration-Guided Preference Learning [2.3]": "Demonstration-Guided Preference Learning [2.3]"
+    }}
+  }}
+}}
+
