@@ -20,12 +20,13 @@ _USER_AGENTS = [
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7; rv:99.0) Gecko/20100101 Firefox/99.0",
 ]
 
-ARXIV_LIMITER = AsyncLimiter(1, 1)  # 1 request/sec for arXiv
+ARXIV_LIMITER = AsyncLimiter(1, 3)
 
 class PDFDownloader:
-    def __init__(self, save_dir="pdfs"):
+    def __init__(self, save_dir="pdfs", arxiv_only=False):
         self.save_dir = save_dir
         os.makedirs(self.save_dir, exist_ok=True)
+        self.arxiv_only = arxiv_only
 
     def safe_filename(self, name: str) -> str:
         return "".join(c if c.isalnum() or c in "-_()[]{}." else "_" for c in name)[:100] + ".pdf"
@@ -53,8 +54,8 @@ class PDFDownloader:
         return headers
 
     async def download_arxiv_pdf(self, session, arxiv_id, filepath):
-        # export_url = f"https://export.arxiv.org/pdf/{arxiv_id}.pdf"
-        export_url = f"https://arxiv.org/pdf/{arxiv_id}.pdf"
+        export_url = f"https://export.arxiv.org/pdf/{arxiv_id}.pdf"
+        # export_url = f"https://arxiv.org/pdf/{arxiv_id}.pdf"
         for attempt in range(3):
             try:
                 async with ARXIV_LIMITER:
@@ -105,6 +106,8 @@ class PDFDownloader:
         title = str(row.get("title", f"paper_{i}")).strip()
         filename = self.safe_filename(title)
         filepath = os.path.join(self.save_dir, filename)
+        if self.arxiv_only and "arxiv.org" not in url:
+            return {"status": "skipped_non_arxiv", "file_path": ""}
 
         if not url or url.lower() == "no pdf":
             return {"status": "skipped", "file_path": ""}
@@ -112,8 +115,8 @@ class PDFDownloader:
         if "arxiv.org" in url:
             arxiv_id = self.extract_arxiv_id(url)
             success = await self.download_arxiv_pdf(session, arxiv_id, filepath) if arxiv_id else False
-        #elif "ieeexplore.ieee.org" in url:
-            #success = await self.download_ieee(session, url, filepath)
+        elif "ieeexplore.ieee.org" in url:
+            success = await self.download_ieee(session, url, filepath)
         else:
             success = await self.download_generic(session, url, filepath)
 

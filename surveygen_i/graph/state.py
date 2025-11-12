@@ -15,6 +15,7 @@ class PaperPipelineState(TypedDict, total=False):
     research_topic: str                     # The main research topic provided by the user
     explanation: str                        # A short description or goal for the survey
     openai_api_key: str                     # API key for OpenAI (if needed per node)
+    arxiv_only: bool                        # Whether to only download PDFs from arXiv
 
     # === 2. Search and Preprocessing Results ===
     keyword_sets: Annotated[Dict[str, List[str]], operator.or_]

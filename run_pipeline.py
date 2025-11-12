@@ -92,6 +92,7 @@ async def main():
         config["citation_trace"] = False
     if args.no_update:
         config["enable_outline_update"] = False
+    arxiv_only = config.get("paper_search", {}).get("arxiv_only", False)
 
     output_base_dir = prepare_output_dirs(config["output_base_dir"])
 
@@ -122,6 +123,7 @@ async def main():
         "output_base_dir": output_base_dir,
         "citation_trace": config.get("citation_trace", True),
         "enable_outline_update": config.get("enable_outline_update", True),
+        "arxiv_only": arxiv_only,
     }
 
     # 5) Build graph
@@ -139,6 +141,7 @@ async def main():
         f"  - research_topic: {state['research_topic']}\n"
         f"  - citation_trace: {state['citation_trace']}\n"
         f"  - enable_outline_update: {state['enable_outline_update']}\n"
+        f"  - arxiv_only: {state['arxiv_only']}\n"
         f"  - output_base_dir: {state['output_base_dir']}"
     )
 

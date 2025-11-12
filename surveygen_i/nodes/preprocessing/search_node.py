@@ -340,7 +340,10 @@ async def search_node(state, llm_service):
         output_dir = state["output_base_dir"]
         pdf_dir = os.path.join(output_dir, "pdfs")
 
-        downloader = PDFDownloader(save_dir=pdf_dir)
+        downloader = PDFDownloader(
+            save_dir=pdf_dir,
+            arxiv_only=state.get("arxiv_only", False)
+        )
         temp_csv = os.path.join(csv_dir, f"papers_download_input_{tag.replace('::', '_')}.csv")
         filtered_df.to_csv(temp_csv, index=False)
 

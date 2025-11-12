@@ -56,7 +56,8 @@ This file controls **search**, **writing**, and **export** behavior of SurveyGen
     "start_year": 0,
     "end_year": 2025,
     "paper_limit_per_keyword": 30,
-    "expand_top_n_papers": 10
+    "expand_top_n_papers": 10,
+    "arxiv_only": false
   },
 
   "llm_service": {
@@ -81,6 +82,24 @@ This file controls **search**, **writing**, and **export** behavior of SurveyGen
   "explanation": ""
 }
 ```
+
+
+
+
+#### PDF Download Tips
+
+Change this in your `config.json` under `"paper_search"`:
+
+```json
+"arxiv_only": true
+```
+
+* `true` → only download PDFs from **arXiv**
+* `false` → download from **all sources** 
+
+> ⚠️ **Note:**
+> SurveyGen-I downloads research papers **only for local analysis** during the generation process (to extract text for RAG and citation tracing).
+> All PDFs remain on your local machine and are **not redistributed or shared** in any form.
 
 
 #### Performance Tips

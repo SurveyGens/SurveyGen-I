@@ -1,27 +1,32 @@
 {
   "output_base_dir": "output",
 
-    "paper_search": {
-        "database": "semantic scholar",
-        "api_key": "not required",
-        "start_year": 0,
-        "end_year": 2025,
-        "paper_limit_per_keyword": 30,
-        "expand_top_n_papers": 10
-    },
-    "llm_service": {
-        "endpoint": "https://api.openai.com/v1",
-        "api_key": "YOUR_OPENAI_API_KEY",
-        "model": "gpt-4o-mini-2024-07-18"
-    },
+  "paper_search": {
+    "database": "semantic scholar",
+    "api_key": "not required",
+    "start_year": 0,
+    "end_year": 2025,
+    "paper_limit_per_keyword": 30,
+    "expand_top_n_papers": 10,
+    "arxiv_only": false
+  },
+
+  "llm_service": {
+    "endpoint": "https://api.openai.com/v1",
+    "api_key": "YOUR_OPENAI_API_KEY",
+    "model": "gpt-4o-mini-2024-07-18"
+  },
+
   "embedding": {
     "model_name": "BAAI/bge-small-en-v1.5",
     "device": "cpu",
     "normalize_embeddings": true
   },
+
   "reranker": {
     "model_name": "BAAI/bge-reranker-base"
   },
+
   "citation_trace": true,
   "research_topic": "A Comprehensive Survey on Formal Verification of Neural Networks Methods, Tools, and Future Directions",
   "explanation": "",
